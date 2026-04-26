@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nat Therapy — Naturellement Vôtre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --green-deep: #1a4d2e;
+        --green-mid: #2d7a4f;
+        --green-soft: #4fa570;
+        --green-pale: #c8e6d0;
+        --cream: #f5f0e8;
+        --beige: #ede5d4;
+        --clay: #b5836b;
+        --white: #fdfcf9;
+        --text-dark: #1c2b22;
+        --text-mid: #3d5244;
+        --text-light: #7a9080;
+        --ff-display: "Cormorant Garamond", serif;
+        --ff-body: "DM Sans", sans-serif;
+        --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--white);
+        color: var(--text-dark);
+        font-family: var(--ff-body);
+        font-weight: 300;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ─── HEADER ─────────────────────────────── */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5vw;
+        height: 76px;
+        background: rgba(253, 252, 249, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(45, 122, 79, 0.1);
+        transition: box-shadow var(--transition);
+      }
+      header.scrolled {
+        box-shadow: 0 4px 24px rgba(26, 77, 46, 0.08);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+      }
+      .logo img {
+        height: 52px;
+        width: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .logo-text span:first-child {
+        font-family: var(--ff-display);
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--green-deep);
+        letter-spacing: 0.04em;
+      }
+      .logo-text span:last-child {
+        font-size: 0.65rem;
+        font-weight: 400;
+        color: var(--green-soft);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+      }
+      nav a {
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 400;
+        color: var(--text-mid);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        position: relative;
+        transition: color var(--transition);
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--green-mid);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--transition);
+      }
+      nav a:hover {
+        color: var(--green-deep);
+      }
+      nav a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .btn-nav {
+        background: var(--green-deep);
+        color: #fff !important;
+        padding: 0.55rem 1.4rem;
+        border-radius: 2rem;
+        font-size: 0.8rem !important;
+        letter-spacing: 0.08em !important;
+        transition:
+          background var(--transition),
+          transform var(--transition) !important;
+      }
+      .btn-nav::after {
+        display: none !important;
+      }
+      .btn-nav:hover {
+        background: var(--green-mid) !important;
+        transform: translateY(-1px);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 1.5px;
+        background: var(--green-deep);
+        transition: var(--transition);
+      }
+
+      /* ─── HERO ───────────────────────────────── */
+      #hero {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 100px 5vw 60px;
+        position: relative;
+        overflow: hidden;
+        background: var(--cream);
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 70% 60% at 80% 40%,
+            rgba(45, 122, 79, 0.13) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 50% at 10% 70%,
+            rgba(181, 131, 107, 0.08) 0%,
+            transparent 60%
+          );
+      }
+      .hero-blob {
+        position: absolute;
+        top: -10%;
+        right: -8%;
+        width: 55vw;
+        max-width: 640px;
+        aspect-ratio: 1;
+        border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(79, 165, 112, 0.18),
+          rgba(45, 122, 79, 0.08)
+        );
+        animation: blobMorph 12s ease-in-out infinite;
+      }
+      @keyframes blobMorph {
+        0%,
+        100% {
+          border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+        }
+        33% {
+          border-radius: 45% 55% 40% 60% / 60% 40% 60% 40%;
+        }
+        66% {
+          border-radius: 50% 50% 60% 40% / 40% 55% 45% 55%;
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
+        text-align: left;
+        animation: fadeUp 1s ease both;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--green-mid);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 1.4rem;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        display: block;
+        width: 32px;
+        height: 1px;
+        background: var(--green-mid);
+      }
+
+      h1 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.8rem, 6vw, 5.2rem);
+        font-weight: 300;
+        line-height: 1.08;
+        color: var(--green-deep);
+        margin-bottom: 1.8rem;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--green-mid);
+      }
+
+      .hero-desc {
+        font-size: 1rem;
+        color: var(--text-light);
+        max-width: 480px;
+        margin-bottom: 2.8rem;
+        line-height: 1.8;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--green-deep);
+        color: #fff;
+        padding: 0.85rem 2rem;
+        border-radius: 2rem;
+        font-family: var(--ff-body);
+        font-size: 0.85rem;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition:
+          background var(--transition),
+          transform var(--transition),
+          box-shadow var(--transition);
+        box-shadow: 0 4px 20px rgba(26, 77, 46, 0.2);
+      }
+      .btn-primary:hover {
+        background: var(--green-mid);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(26, 77, 46, 0.25);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--green-deep);
+        padding: 0.85rem 2rem;
+        border-radius: 2rem;
+        font-family: var(--ff-body);
+        font-size: 0.85rem;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        border: 1.5px solid var(--green-deep);
+        transition:
+          background var(--transition),
+          color var(--transition);
+      }
+      .btn-outline:hover {
+        background: var(--green-deep);
+        color: #fff;
+      }
+
+      .hero-stats {
+        margin-top: 4rem;
+        display: flex;
+        gap: 3rem;
+        animation: fadeUp 1s 0.3s ease both;
+      }
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .stat-num {
+        font-family: var(--ff-display);
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--green-deep);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        color: var(--text-light);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* ─── SECTION COMMONS ────────────────────── */
+      section {
+        padding: 100px 5vw;
+      }
+
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--green-mid);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .section-tag::before {
+        content: "✦";
+        font-size: 0.6rem;
+      }
+
+      h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 300;
+        line-height: 1.1;
+        color: var(--green-deep);
+        margin-bottom: 1.5rem;
+      }
+      h2 em {
+        font-style: italic;
+      }
+
+      /* ─── ABOUT ──────────────────────────────── */
+      #about {
+        background: var(--white);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6vw;
+        align-items: start;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .about-left {
+        position: relative;
+      }
+
+      .about-visual {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4/5;
+        border-radius: 2px 60px 2px 60px;
+        overflow: hidden;
+        background: linear-gradient(
+          160deg,
+          var(--green-pale) 0%,
+          var(--beige) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .about-visual-inner {
+        width: 80%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(45, 122, 79, 0.15),
+          rgba(79, 165, 112, 0.1)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .about-visual-inner img {
+        width: 220%;
+        height: 220%;
+        object-fit: contain;
+        border-radius: 200%;
+        filter: drop-shadow(0 8px 24px rgba(26, 77, 46, 0.2));
+      }
+      .about-badge {
+        position: absolute;
+        bottom: 32px;
+        right: -20px;
+        background: var(--green-deep);
+        color: #fff;
+        padding: 1.2rem 1.6rem;
+        border-radius: 16px;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-align: center;
+        line-height: 1.4;
+        box-shadow: 0 8px 24px rgba(26, 77, 46, 0.3);
+      }
+      .about-badge strong {
+        display: block;
+        font-family: var(--ff-display);
+        font-size: 1.6rem;
+        font-weight: 600;
+      }
+
+      .about-right {
+      }
+      .about-desc {
+        font-size: 1.05rem;
+        color: var(--text-mid);
+        line-height: 1.9;
+        margin-bottom: 2.5rem;
+      }
+
+      .objectives {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .obj-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 1.2rem;
+        border-radius: 12px;
+        background: var(--cream);
+        border-left: 3px solid var(--green-soft);
+        transition:
+          background var(--transition),
+          border-color var(--transition);
+      }
+      .obj-item:hover {
+        background: var(--green-pale);
+        border-color: var(--green-deep);
+      }
+      .obj-icon {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--green-deep);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+      .obj-text strong {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--green-deep);
+        margin-bottom: 2px;
+      }
+      .obj-text span {
+        font-size: 0.8rem;
+        color: var(--text-light);
+      }
+
+      /* ─── PRODUCTS ───────────────────────────── */
+      #products {
+        background: var(--cream);
+      }
+
+      .products-header {
+        text-align: center;
+        max-width: 580px;
+        margin: 0 auto 4rem;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .product-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid rgba(45, 122, 79, 0.08);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+      }
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 48px rgba(26, 77, 46, 0.12);
+      }
+
+      .product-img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        background: linear-gradient(145deg, var(--green-pale), var(--beige));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+      .product-img .emoji-icon {
+        font-size: 4.5rem;
+        filter: drop-shadow(0 4px 12px rgba(26, 77, 46, 0.15));
+        transition: transform var(--transition);
+      }
+      .product-card:hover .emoji-icon {
+        transform: scale(1.08) rotate(-3deg);
+      }
+
+      .product-tag {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: var(--green-deep);
+        color: #fff;
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 2rem;
+      }
+
+      .product-body {
+        padding: 1.4rem 1.6rem 1.8rem;
+      }
+      .product-name {
+        font-family: var(--ff-display);
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--green-deep);
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+      }
+      .product-latin {
+        font-family: var(--ff-display);
+        font-style: italic;
+        font-size: 0.85rem;
+        color: var(--text-light);
+        margin-bottom: 0.8rem;
+      }
+      .product-desc {
+        font-size: 0.82rem;
+        color: var(--text-mid);
+        line-height: 1.7;
+        margin-bottom: 1.2rem;
+      }
+      .product-benefits {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .benefit-tag {
+        background: var(--green-pale);
+        color: var(--green-deep);
+        font-size: 0.68rem;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 2rem;
+        letter-spacing: 0.06em;
+      }
+
+      /* ─── VALUES STRIP ───────────────────────── */
+      #values {
+        background: var(--green-deep);
+        padding: 60px 5vw;
+      }
+      .values-strip {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .value-item {
+        text-align: center;
+        flex: 1;
+        min-width: 160px;
+      }
+      .value-icon {
+        font-size: 2rem;
+        margin-bottom: 0.8rem;
+      }
+      .value-title {
+        font-family: var(--ff-display);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .value-sub {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.55);
+        letter-spacing: 0.06em;
+      }
+
+      /* ─── FOOTER ─────────────────────────────── */
+      footer {
+        background: var(--text-dark);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 60px 5vw 30px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 3rem;
+      }
+
+      .footer-brand .logo-text span:first-child {
+        color: var(--green-pale);
+      }
+      .footer-brand .logo-text span:last-child {
+        color: var(--green-soft);
+      }
+      .footer-tagline {
+        margin-top: 1rem;
+        font-size: 0.82rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.45);
+        max-width: 300px;
+      }
+      .social-links {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+      }
+      .social-link {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition:
+          background var(--transition),
+          color var(--transition),
+          border-color var(--transition);
+      }
+      .social-link:hover {
+        background: var(--green-mid);
+        color: #fff;
+        border-color: var(--green-mid);
+      }
+
+      .footer-col h4 {
+        font-family: var(--ff-display);
+        font-size: 1rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 1.2rem;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .footer-col ul li a {
+        text-decoration: none;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.45);
+        transition: color var(--transition);
+      }
+      .footer-col ul li a:hover {
+        color: var(--green-pale);
+      }
+
+      .footer-contact p {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-bottom: 0.5rem;
+      }
+      .footer-contact p span {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer-bottom p {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* ─── SCROLL REVEAL ──────────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ─── RESPONSIVE ─────────────────────────── */
+      @media (max-width: 900px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-left {
+          display: none;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        nav {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero-stats {
+          gap: 2rem;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-badge {
+          right: 10px;
+        }
+      }
+      nav.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 1.5rem 5vw;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── HEADER ──────────────────────────────── -->
+    <header id="header">
+      <a href="#" class="logo">
+        <img
+          src="https://scontent.ftnr5-1.fna.fbcdn.net/v/t39.30808-6/616333112_865084856317643_4807458592450495857_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=iwEn_VxfaSkQ7kNvwH61twC&_nc_oc=AdrwcVLpZYkIQvvhkEqeLvwDsP-pjLkCKQ9J6Rd3msK3j-eBZuJQXvjsbfxdmscoUd8&_nc_zt=23&_nc_ht=scontent.ftnr5-1.fna&_nc_gid=_rtbskbXMhdozjDNPxMadw&_nc_ss=7b2a8&oh=00_Af3GMaXYt9u-lJM2ZBKTKcRLGPi5-zCRJap3UQl8NDkmDg&oe=69F390E2"
+          alt="Nat Therapy Logo"
+        />
+        <div class="logo-text">
+          <span>Nat Therapy</span>
+          <span>Naturellement Vôtre</span>
+        </div>
+      </a>
+      <nav id="nav">
+        <a href="#about">À propos</a>
+        <a href="#products">Nos produits</a>
+        <a href="#values">Valeurs</a>
+        <a href="#contact" class="btn-nav">Contact</a>
+      </nav>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <!-- ─── HERO ──────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-blob"></div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Santé & Bien-être naturels</p>
+        <h1>La puissance<br />de la <em>nature</em><br />pour votre santé</h1>
+        <p class="hero-desc">
+          Naturellement vôtre — Nat Thérapie est le choix naturel pour votre
+          bien-être et votre santé optimale, grâce à des produits conçus à
+          partir de matières premières soigneusement sélectionnées.
+        </p>
+        <div class="hero-cta">
+          <a href="#products" class="btn-primary">Découvrir nos soins</a>
+          <a href="#about" class="btn-outline">Notre histoire</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Naturel</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">Bio</span>
+            <span class="stat-label">Certifié</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">MG</span>
+            <span class="stat-label">Origine Madagascar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ABOUT ─────────────────────────────────── -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <div class="about-visual">
+            <div class="about-visual-inner">
+              <img
+                src="https://scontent.ftnr5-1.fna.fbcdn.net/v/t39.30808-6/616178099_122103076113208960_7913648004548216844_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_ohc=BM4LloqZJToQ7kNvwEWJUYW&_nc_oc=Adrv9lsd0zPK6n79HRxuCCk9ka16oV8xXU_OcXZvK7u8vHzHHQ-6URAzYIHR9Yx1ow4&_nc_zt=23&_nc_ht=scontent.ftnr5-1.fna&_nc_gid=qxIMJ_MmkEKfZik3pWYJiw&_nc_ss=7b2a8&oh=00_Af0l88f221FUl8_7BEos_JIuMSeu45MXWsLeHXxgL0DnIw&oe=69F38F41"
+                alt="Nat Therapy"
+              />
+            </div>
+          </div>
+          <div class="about-badge">
+            <strong>100%</strong>
+            Ingrédients<br />Naturels
+          </div>
+        </div>
+        <div class="about-right reveal">
+          <p class="section-tag">Notre mission</p>
+          <h2>La nature au<br />cœur de <em>chaque soin</em></h2>
+          <p class="about-desc">
+            Nat Therapy est une entreprise dédiée à la conception et la
+            distribution de produits de santé et de bien-être issus de matières
+            premières naturelles soigneusement sélectionnées. Nous croyons en la
+            puissance des plantes et des ressources naturelles de Madagascar
+            pour offrir des solutions thérapeutiques efficaces et respectueuses
+            de votre corps.
+          </p>
+          <div class="objectives">
+            <div class="obj-item">
+              <div class="obj-icon">🌿</div>
+              <div class="obj-text">
+                <strong>Ingrédients de haute qualité</strong>
+                <span
+                  >Sélection rigoureuse des meilleures matières premières
+                  naturelles</span
+                >
+              </div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-icon">🧬</div>
+              <div class="obj-text">
+                <strong>Conception experte</strong>
+                <span
+                  >Formulation scientifique alliée au savoir traditionnel</span
+                >
+              </div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-icon">🌍</div>
+              <div class="obj-text">
+                <strong>Distribution mondiale</strong>
+                <span
+                  >Des produits naturels malgaches accessibles partout dans le
+                  monde</span
+                >
+              </div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-icon">✅</div>
+              <div class="obj-text">
+                <strong>Garantie qualité</strong>
+                <span>Contrôle rigoureux à chaque étape de production</span>
+              </div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-icon">💚</div>
+              <div class="obj-text">
+                <strong>Bien-être global</strong>
+                <span
+                  >Promouvoir une santé durable par des solutions
+                  naturelles</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PRODUCTS ──────────────────────────────── -->
+    <section id="products">
+      <div class="products-header reveal">
+        <p class="section-tag">Notre gamme</p>
+        <h2>Nos <em>produits</em> naturels</h2>
+        <p style="color: var(--text-light); font-size: 0.9rem">
+          Chaque produit est élaboré à partir de plantes médicinales et
+          d'ingrédients naturels soigneusement sélectionnés pour leur efficacité
+          et leur pureté.
+        </p>
+      </div>
+      <div class="products-grid">
+        <div class="product-card featured">
+          <div class="product-img">
+            <span class="product-tag">Phytothérapie</span>
+            <span class="featured-badge">À la une</span>
+            <span class="emoji-icon">🌿</span>
+            <span class="plant-name-latin">Ageratum conyzoides</span>
+          </div>
+          <div class="product-body">
+            <p class="product-name">Le Roi des Herbes</p>
+            <p class="product-latin">
+              Ageratum conyzoides — Plante médicinale traditionnelle
+            </p>
+            <p class="product-desc">
+              Utilisé depuis des siècles, le Roi des Herbes soulage douleurs et
+              inflammations, lutte contre les infections et améliore la
+              digestion. Une plante aux multiples vertus, reconnue par la
+              médecine traditionnelle.
+            </p>
+            <div class="product-benefits">
+              <span class="benefit-tag">Anti-inflammatoire</span>
+              <span class="benefit-tag">Digestif</span>
+              <span class="benefit-tag">Respiratoire</span>
+              <span class="benefit-tag">Fièvre</span>
+              <span class="benefit-tag">Peau</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-tag">Thérapeutique</span>
+            <span class="emoji-icon">🍃</span>
+          </div>
+          <div class="product-body">
+            <p class="product-name">Iary</p>
+            <p class="product-latin">Préparation à base de plantes</p>
+            <p class="product-desc">
+              Sirop traditionnel malgache aux indications multiples — toux
+              grasse, sinusite, troubles psychiques et protection du foie.
+            </p>
+            <div class="product-benefits">
+              <span class="benefit-tag">Respiratoire</span>
+              <span class="benefit-tag">Anti-inflammatoire</span>
+              <span class="benefit-tag">Foie</span>
+              <span class="benefit-tag">Circulation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-tag">Digestif</span>
+            <span class="emoji-icon">🌱</span>
+          </div>
+          <div class="product-body">
+            <p class="product-name">Harungana</p>
+            <p class="product-latin">Harungana madagascariensis</p>
+            <p class="product-desc">
+              Extrait de plante endémique de Madagascar, indiqué pour la
+              jaunisse, la protection du foie, les ulcères gastriques et la
+              digestion difficile. Usage cutané également.
+            </p>
+            <div class="product-benefits">
+              <span class="benefit-tag">Foie</span>
+              <span class="benefit-tag">Digestion</span>
+              <span class="benefit-tag">Ulcère</span>
+              <span class="benefit-tag">Soin cutané</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal">
+          <div class="product-img">
+            <span class="product-tag">Bien-être</span>
+            <span class="emoji-icon">🌱</span>
+          </div>
+          <div class="product-body">
+            <p class="product-name">Huile Essentielle de Ravintsara</p>
+            <p class="product-latin">Cinnamomum camphora</p>
+            <p class="product-desc">
+              Extraite des feuilles de l'arbre Ravintsara endémique de
+              Madagascar, cette huile essentielle est reconnue pour ses
+              propriétés immunostimulantes et antivirales exceptionnelles.
+            </p>
+            <div class="product-benefits">
+              <span class="benefit-tag">Immunité</span>
+              <span class="benefit-tag">Antiviral</span>
+              <span class="benefit-tag">Respiratoire</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal">
+          <div class="product-img">
+            <span class="product-tag">Thérapeutique</span>
+            <span class="emoji-icon">🍃</span>
+          </div>
+          <div class="product-body">
+            <p class="product-name">Infusion Bien-être Malgache</p>
+            <p class="product-latin">Mélange de plantes endémiques</p>
+            <p class="product-desc">
+              Un mélange harmonieux de plantes médicinales de Madagascar —
+              catégorie, verveine sauvage et herbes locales — pour une
+              relaxation profonde et un équilibre naturel.
+            </p>
+            <div class="product-benefits">
+              <span class="benefit-tag">Relaxation</span>
+              <span class="benefit-tag">Digestion</span>
+              <span class="benefit-tag">Sommeil</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal">
+          <div class="product-img">
+            <span class="product-tag">Soin</span>
+            <span class="emoji-icon">🌸</span>
+          </div>
+          <div class="product-body">
+            <p class="product-name">Baume Apaisant aux Plantes</p>
+            <p class="product-latin">Formule naturelle concentrée</p>
+            <p class="product-desc">
+              Un baume thérapeutique à base d'extraits de plantes locales, de
+              beurre de karité naturel et d'huiles essentielles pour soulager
+              tensions musculaires et articulations.
+            </p>
+            <div class="product-benefits">
+              <span class="benefit-tag">Musculaire</span>
+              <span class="benefit-tag">Anti-douleur</span>
+              <span class="benefit-tag">Naturel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card reveal">
+          <div class="product-img">
+            <span class="product-tag">Détox</span>
+            <span class="emoji-icon">🌾</span>
+          </div>
+          <div class="product-body">
+            <p class="product-name">Complexe Détox & Dépuratif</p>
+            <p class="product-latin">Synergie de plantes purifiantes</p>
+            <p class="product-desc">
+              Une synergie de plantes purifiantes — artichaut sauvage, pissenlit
+              et curcuma — pour soutenir le foie, favoriser l'élimination et
+              retrouver légèreté et énergie.
+            </p>
+            <div class="product-benefits">
+              <span class="benefit-tag">Foie</span>
+              <span class="benefit-tag">Détox</span>
+              <span class="benefit-tag">Énergie</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── VALUES STRIP ──────────────────────────── -->
+    <section id="values">
+      <div class="values-strip">
+        <div class="value-item reveal">
+          <div class="value-icon">🌿</div>
+          <p class="value-title">100% Naturel</p>
+          <p class="value-sub">Aucun additif chimique</p>
+        </div>
+        <div class="value-item reveal">
+          <div class="value-icon">🔬</div>
+          <p class="value-title">Scientifiquement validé</p>
+          <p class="value-sub">Formules éprouvées</p>
+        </div>
+        <div class="value-item reveal">
+          <div class="value-icon">🌍</div>
+          <p class="value-title">Origine Madagascar</p>
+          <p class="value-sub">Biodiversité unique</p>
+        </div>
+        <div class="value-item reveal">
+          <div class="value-icon">♻️</div>
+          <p class="value-title">Éco-responsable</p>
+          <p class="value-sub">Respect de l'environnement</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─────────────────────────────────── -->
+    <footer id="contact">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img
+              src="https://scontent.ftnr5-1.fna.fbcdn.net/v/t39.30808-6/616333112_865084856317643_4807458592450495857_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=iwEn_VxfaSkQ7kNvwH61twC&_nc_oc=AdrwcVLpZYkIQvvhkEqeLvwDsP-pjLkCKQ9J6Rd3msK3j-eBZuJQXvjsbfxdmscoUd8&_nc_zt=23&_nc_ht=scontent.ftnr5-1.fna&_nc_gid=_rtbskbXMhdozjDNPxMadw&_nc_ss=7b2a8&oh=00_Af3GMaXYt9u-lJM2ZBKTKcRLGPi5-zCRJap3UQl8NDkmDg&oe=69F390E2"
+              alt="Nat Therapy"
+              style="
+                height: 44px;
+                width: 44px;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />
+            <div class="logo-text">
+              <span>Nat Therapy</span>
+              <span>Naturellement Vôtre</span>
+            </div>
+          </div>
+          <p class="footer-tagline">
+            Nat Therapy, le choix naturel pour votre bien-être et votre santé
+            optimale. Des produits issus de la richesse naturelle de Madagascar.
+          </p>
+          <div class="social-links">
+            <a
+              href="https://www.facebook.com/profile.php?id=61586268824146"
+              class="social-link"
+              aria-label="Facebook"
+              >f</a
+            >
+            <a
+              href="https://wa.me/261336320057"
+              class="social-link"
+              aria-label="Email"
+              >w</a
+            >
+            <a
+              href="mailto:nattherapy5@gmail.com"
+              class="social-link"
+              aria-label="Gmail"
+              >✉</a
+            >
+            <a href="tel:+261382822965" class="social-link" aria-label="Call"
+              >t</a
+            >
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#products">Nos produits</a></li>
+            <li><a href="#values">Nos valeurs</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>📍 <span>Immeuble Faneva Anosibe, 1er Etage </span></p>
+          <p><span>Antananarivo, Madagascar</span></p>
+          <p>📧 <span>nattherapy5@gmail.com</span></p>
+          <p>📞 <span>+261 38 28 229 65</span></p>
+          <br />
+          <p style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.3)">
+            Disponible du Lundi au Samedi<br />8h00 – 16h00
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Nat Therapy Madagascar. Tous droits réservés.</p>
+        <p>Mentions légales · Politique de confidentialité · CGV</p>
+      </div>
+    </footer>
+
+    <script>
+      // Header scroll effect
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      // Mobile menu
+      function toggleMenu() {
+        document.getElementById("nav").classList.toggle("open");
+      }
+      document.querySelectorAll("#nav a").forEach((a) => {
+        a.addEventListener("click", () =>
+          document.getElementById("nav").classList.remove("open"),
+        );
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
